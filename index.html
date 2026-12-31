@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For you</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&family=Aref+Ruqaa&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a0209;--bg2:#420512;--cream:#fbf1e6;--rose:#d9a9a4;--red:#a50f22;--ink:#6b0d1b}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg) 70%) fixed;color:var(--cream);font-family:'Cormorant Garamond','Aref Ruqaa',serif;text-align:center;min-height:100vh;overflow-x:hidden}
+section{display:none;min-height:100vh;padding:32px 18px;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+section.on{display:flex}
+h1,h2{font-family:'Great Vibes','Aref Ruqaa',cursive;font-weight:400}
+h1{font-size:clamp(3.5rem,17vw,8rem);line-height:1.15}
+h2{font-size:2.6rem}
+.year{font-size:clamp(4.5rem,24vw,9rem);letter-spacing:.08em;line-height:1}
+#timer{display:flex;gap:18px;direction:ltr}
+#timer b{display:block;font-size:2.6rem;font-weight:400;font-variant-numeric:tabular-nums}
+#timer span{color:var(--rose)}
+button{font:inherit;color:var(--cream);background:none;border:1px solid var(--rose);border-radius:30px;padding:8px 30px;cursor:pointer;font-size:1.2rem}
+.env{width:min(340px,90vw);aspect-ratio:3/2;position:relative;border:0;border-radius:6px;padding:0;background:var(--red);box-shadow:0 20px 40px #0008;overflow:hidden}
+.env::before{content:"";position:absolute;inset:0;background:#8c0b1c;clip-path:polygon(0 0,100% 0,50% 60%)}
+.env i{position:absolute;left:50%;top:58%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:#d0263a;box-shadow:0 3px 8px #0008,inset 0 0 0 7px #a50f22;font-style:normal;line-height:64px;font-size:1.8rem}
+input{font:inherit;font-size:1.4rem;text-align:center;padding:10px;width:240px;border-radius:30px;border:1px solid var(--rose);background:#0004;color:var(--cream)}
+#err{color:#ffb3b3;min-height:1.4em}
+.card{background:var(--cream);color:var(--ink);padding:36px 24px;border-radius:14px;max-width:430px;font-size:1.5rem;line-height:1.9;white-space:pre-line;border-top:14px solid var(--red)}
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;width:min(900px,100%)}
+figure{background:var(--cream);padding:12px 12px 6px;color:var(--ink);rotate:-1.5deg;box-shadow:0 12px 24px #0007}
+figure:nth-child(even){rotate:1.5deg}
+.ph{aspect-ratio:3/4;background:#e8d8cc;display:grid;place-items:center;font-size:1.1rem;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+figcaption{font-family:'Great Vibes',cursive;font-size:2rem}
+.fall{position:fixed;top:-20px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.fall{display:none}}
+
+/* ===== اللمسة الشيك ===== */
+:root{--gold:#d8b46a}
+body::after{content:"";position:fixed;inset:12px;border:1px solid #d8b46a66;outline:1px solid #d8b46a2e;outline-offset:4px;pointer-events:none}
+section.on{animation:in .9s ease}
+@keyframes in{from{opacity:0}}
+h1,h2,.year{background:linear-gradient(175deg,#fff8ea 35%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .2em}
+#timer{gap:10px}
+#timer>div{width:74px;padding:10px 0;border:1px solid #d8b46a66;border-radius:40px 40px 8px 8px;background:#0003}
+button{border-color:var(--gold);letter-spacing:.05em;transition:background .25s}
+button:hover{background:#d8b46a26}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.env{width:min(360px,86vw);background:linear-gradient(145deg,#8d0d20,#4d0311);border:1px solid #d8b46a55;perspective:800px;box-shadow:0 30px 50px #000a,inset 0 0 40px #0007}
+.env:hover{background:linear-gradient(145deg,#9c1126,#560414)}
+.env::before{display:none}
+.env svg{position:absolute;inset:0;width:100%;height:100%}
+.env .flap{position:absolute;inset:0 0 38%;background:linear-gradient(#a3142a,#69061a);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}
+.env i{top:62%;z-index:2;width:74px;height:74px;line-height:74px;color:#f3d28c;background:radial-gradient(circle at 35% 30%,#e0384d,#8a0718);border-radius:48% 52% 46% 54%/52% 47% 53% 48%;transition:opacity .4s}
+.env.open .flap{transform:rotateX(180deg)}
+.env.open i{opacity:0}
+.card{position:relative;margin-top:24px;padding:56px 26px 40px;border:0;border-radius:6px;box-shadow:inset 0 0 0 10px var(--cream),inset 0 0 0 11px var(--gold),0 24px 50px #000a}
+.card::before{content:"🎀";position:absolute;top:-30px;left:50%;translate:-50%;font-size:3.6rem;line-height:1}
+#player{display:flex;align-items:center;gap:14px;width:min(400px,100%);padding:16px;direction:ltr;background:#0004;border:1px solid #d8b46a66;border-radius:60px}
+#play{width:56px;height:56px;padding:0;flex:none;border-radius:50%;background:var(--gold);color:var(--bg)}
+#seek{flex:1;min-width:0;accent-color:var(--gold)}
+#time{padding-right:8px;font-variant-numeric:tabular-nums}
+figure{border-radius:3px;box-shadow:0 0 0 1px var(--gold),0 18px 36px #000b}
+.snow{position:fixed;top:-10px;border-radius:50%;background:#fff;pointer-events:none;animation:fall linear infinite}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+</style>
+</head>
+<body>
+
+<section id="count" class="on">
+  <div class="year">2027</div>
+  <h2>Countdown</h2>
+  <div id="timer"></div>
+  <p>Come back on the night of December 31, at 12.</p>
+</section>
+
+<section id="happy">
+  <h1>Happy<br>New Year</h1>
+  <button onclick="show('envelope')">Next</button>
+</section>
+
+<section id="envelope">
+  <h2>For you</h2>
+  <button class="env" onclick="openEnv(this)" aria-label="افتحي الظرف">
+    <svg viewBox="0 0 300 200" fill="none" stroke="#d8b46a" stroke-opacity=".55" stroke-linecap="round"><path d="M0 200L150 105L300 200"/><g transform="translate(14 188) scale(1 -1)"><path d="M0 0Q50 10 90 45M22 6l4 16M22 6l18-2M48 18l2 18M48 18l20-2M70 31l1 16M70 31l18 1"/></g><g transform="translate(286 188) scale(-1)"><path d="M0 0Q50 10 90 45M22 6l4 16M22 6l18-2M48 18l2 18M48 18l20-2M70 31l1 16M70 31l18 1"/></g></svg>
+    <span class="flap"></span><i>❄</i></button>
+  <p>Open</p>
+</section>
+
+<section id="lock">
+  <h2>Our secret</h2>
+  <input id="pass" type="password" inputmode="numeric" placeholder="Password" onkeydown="if(event.key==='Enter')unlock()">
+  <button onclick="unlock()">افتحي</button>
+  <p id="err"></p>
+</section>
+
+<section id="memories">
+  <div class="card" id="letter" dir="auto"></div>
+  <h2>Our song</h2>
+  <div id="player"><button id="play" aria-label="تشغيل">▶</button><input id="seek" type="range" value="0" max="100" aria-label="الأغنية"><span id="time">0:00</span></div>
+  <audio id="song" loop></audio>
+  <h2>Memories of the Year</h2>
+  <div id="gallery"></div>
+</section>
+
+<script>
+/* ========== عدّل من هنا بس ========== */
+const CONFIG = {
+  test: true,   // خليها  عشان تعدّي العدّاد وانت بتجرب، ورجّعها false قبل ما تبعت
+  openDate: "2027-01-01T00:00:00",   // ميعاد الفتح (بتوقيت الموبايل)
+  password: "20042006",
+  song: "anahabyt.mp3",                  // اسم ملف الأغنية
+  letter: `كل سنة و انتي طيبة يا روح قلبي و انتي معايا و جنبي و بعشقك يا روح قلبي و جنبي و معايا طول العمر يا احلي ايويا في الدنيا كلها
+ 
+  يا آيويا أنا بحبك بطريقة مش عارف أوصفها بالكلام، بحب صوتك وضحكتك وعيونك وكل تفصيلة فيكي، بحب وجودك حتى في أبسط اللحظات، وبحس إن الدنيا بتبقى أحلى لمجرد إنك فيها. إنتِ بالنسبالي مش مجرد حبيبتي، إنتِ حتة من قلبي، وأجمل حاجة حصلتلي. نفسي أفضل كل يوم أقولك إني بحبك، وكل يوم أثبتلك إن اختياري ليكي عمره ما هيتغير، وإن مهما قابلنا في حياتنا هفضل عايزك إنتِ، وهفضل أشوفك أجمل واحدة في عيني. بحبك يا عيون قلبي يا احلي قطقوطة في الدنيا
+   ❤️`,
+  photos: [   // [اسم الشهر, مسار الصورة]
+    ["January","1.jpg"], ["February","2.jpg"], ["March","3.jpg"],
+    ["April","4.jpg"],   ["May","5.jpg"],      ["June","6.jpg"],
+    ["July","7.jpg"],    ["August","8.jpg"],   ["September","9.jpg"],
+    ["October","10.jpg"],["November","11.jpg"],["December","12.jpg"]
+  ]
+};
+/* ==================================== */
+
+const $ = id => document.getElementById(id);
+const testMode = CONFIG.test || location.hash === "#test";   // للتجربة قبل الميعاد
+
+function show(id){
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id));
+  scrollTo(0,0);
+}
+
+function confetti(){
+  const colors = ["#e8c36a","#fbf1e6","#d0263a","#d9a9a4"];
+  for(let i=0;i<120;i++){
+    const c = document.createElement("div");
+    c.className = "fall";
+    c.style.cssText = `left:${Math.random()*100}vw;width:6px;height:${8+Math.random()*10}px;background:${colors[i%4]};animation-duration:${3+Math.random()*4}s;animation-delay:${Math.random()*2}s`;
+    c.onanimationend = () => c.remove();
+    document.body.append(c);
+  }
+}
+
+let timerId;
+function tick(){
+  const left = Math.max(0, Math.ceil((new Date(CONFIG.openDate) - Date.now())/1000));
+  if(left === 0 || testMode){
+    clearInterval(timerId);
+    show("happy"); confetti();
+    return;
+  }
+  const parts = [[Math.floor(left/86400),"Days"],[Math.floor(left/3600)%24,"Hours"],[Math.floor(left/60)%60,"Minutes"],[left%60,"Seconds"]];
+  $("timer").innerHTML = parts.map(([n,l]) => `<div><b>${String(n).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+}
+
+function unlock(){
+  if($("pass").value.trim() !== CONFIG.password){ $("err").textContent = "الباسورد غلط،هبعتهولك في الشات"; return; }
+  show("memories"); confetti();
+  $("song").play().catch(()=>{});
+}
+
+$("letter").textContent = CONFIG.letter;
+$("song").src = CONFIG.song;
+CONFIG.photos.forEach(([month, src]) => {
+  const f = document.createElement("figure");
+  f.innerHTML = `<div class="ph"><img src="${src}" alt="${month}"></div><figcaption>${month}</figcaption>`;
+  f.querySelector("img").onerror = e => e.target.parentNode.textContent = "حط الصورة هنا: " + src;
+  $("gallery").append(f);
+});
+
+
+function openEnv(el){
+  el.classList.add("open");
+  setTimeout(() => { show("lock"); el.classList.remove("open"); }, 900);
+}
+const song = $("song");
+$("play").onclick = () => song.paused ? song.play().catch(()=>alert("حط ملف الأغنية: " + CONFIG.song)) : song.pause();
+song.onplay = () => $("play").textContent = "❚❚";
+song.onpause = () => $("play").textContent = "▶";
+song.ontimeupdate = () => {
+  const t = Math.floor(song.currentTime);
+  $("time").textContent = Math.floor(t/60) + ":" + String(t%60).padStart(2,"0");
+  $("seek").value = t / song.duration * 100 || 0;
+};
+$("seek").oninput = e => { if(song.duration) song.currentTime = e.target.value / 100 * song.duration; };
+for(let i=0;i<40;i++){
+  const d = document.createElement("div"), z = 2 + Math.random()*4;
+  d.className = "snow";
+  d.style.cssText = `left:${Math.random()*100}vw;width:${z}px;height:${z}px;opacity:${.2+Math.random()*.5};animation-duration:${8+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;
+  document.body.append(d);
+}
+timerId = setInterval(tick, 1000);
+tick();
+</script>
+</body>
+</html>
